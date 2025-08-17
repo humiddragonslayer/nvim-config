@@ -1,8 +1,4 @@
---[[
-
-=====================================================================
-==================== READ THIS BEFORE CONTINUING ====================
-=====================================================================
+--[[ ===================================================================== ==================== READ THIS BEFORE CONTINUING ==================== =====================================================================
 ========                                    .-----.          ========
 ========         .----------------------.   | === |          ========
 ========         |.-""""""""""""""""""-.|   |-----|          ========
@@ -91,7 +87,7 @@ vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
 -- Set to true if you have a Nerd Font installed and selected in the terminal
-vim.g.have_nerd_font = false
+vim.g.have_nerd_font = true
 
 -- [[ Setting options ]]
 -- See `:help vim.o`
@@ -102,7 +98,7 @@ vim.g.have_nerd_font = false
 vim.o.number = true
 -- You can also add relative line numbers, to help with jumping.
 --  Experiment for yourself to see if you like it!
--- vim.o.relativenumber = true
+vim.o.relativenumber = true
 
 -- Enable mouse mode, can be useful for resizing splits for example!
 vim.o.mouse = 'a'
@@ -185,10 +181,20 @@ vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagn
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
 -- TIP: Disable arrow keys in normal mode
--- vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')
--- vim.keymap.set('n', '<right>', '<cmd>echo "Use l to move!!"<CR>')
--- vim.keymap.set('n', '<up>', '<cmd>echo "Use k to move!!"<CR>')
--- vim.keymap.set('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
+vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')
+vim.keymap.set('n', '<right>', '<cmd>echo "Use l to move!!"<CR>')
+vim.keymap.set('n', '<up>', '<cmd>echo "Use k to move!!"<CR>')
+vim.keymap.set('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
+
+-- !!!!!!!!!!!!!! Setting H,L,j,k
+vim.keymap.set('n', 'J', 'gj')
+vim.keymap.set('n', 'K', 'gk')
+vim.keymap.set('n', 'H', '^')
+vim.keymap.set('n', 'L', '$')
+vim.keymap.set('n', 'dL', 'd$')
+vim.keymap.set('n', 'dH', 'd^')
+vim.keymap.set('n', 'oo', 'o<Esc>')
+vim.keymap.set('n', '//', ':noh<return>')
 
 -- Keybinds to make split navigation easier.
 --  Use CTRL+<hjkl> to switch between windows
@@ -206,6 +212,11 @@ vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper win
 -- vim.keymap.set("n", "<C-S-k>", "<C-w>K", { desc = "Move window to the upper" })
 
 -- [[ Basic Autocommands ]]
+
+-- Tried to use relative line numbers in normal mode and absolute line numbers in insert mode, then considered nvim-numbertoggle
+-- vim.api.nvim_create_autocmd("InsertEnter",{command = [[set norelativenumber]] })
+-- vim.api.nvim_create_autocmd("InsertLeave",{command = [[set relativenumber]] })
+
 --  See `:help lua-guide-autocommands`
 
 -- Highlight when yanking (copying) text
@@ -459,6 +470,80 @@ require('lazy').setup({
       vim.keymap.set('n', '<leader>sn', function()
         builtin.find_files { cwd = vim.fn.stdpath 'config' }
       end, { desc = '[S]earch [N]eovim files' })
+    end,
+  },
+
+  -- better escape from insert mode using kj and jk
+  {
+    'max397574/better-escape.nvim',
+    config = function()
+      require('better_escape').setup {
+        timeout = 25, -- after `timeout` passes, you can press the escape key and the plugin will ignore it
+        default_mappings = true, -- setting this to false removes all the default mappings
+        mappings = {
+          -- i for insert
+          i = {
+            k = {
+              -- These can all also be functions
+              d = '<Esc>',
+            },
+            d = {
+              -- These can all also be functions
+              k = '<Esc>',
+            },
+          },
+          c = {
+            k = {
+              d = '<C-c>',
+            },
+            d = {
+              k = '<C-c>',
+            },
+          },
+          t = {
+            k = {
+              d = '<C-c>',
+            },
+            d = {
+              k = '<C-c>',
+            },
+          },
+          v = {
+            k = {
+              d = '<C-c>',
+            },
+            d = {
+              k = '<C-c>',
+            },
+          },
+          s = {
+            k = {
+              d = '<C-c>',
+            },
+            d = {
+              k = '<C-c>',
+            },
+          },
+          -- Trying to get ow to mean o<Esc>, dk to mean dd, gh to mean gg, yt to mean yy
+          --y = {
+          --    t = 'yy',
+          --  },
+          --t = {
+          --    y = 'yy',
+          --  },
+          --o = {
+          --  w = 'o<Esc>',
+          --},
+
+          -- g = {
+          --   t = {
+          --
+          -- },
+          -- T = {
+          -- },
+          -- },
+        },
+      }
     end,
   },
 
