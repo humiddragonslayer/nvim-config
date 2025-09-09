@@ -187,15 +187,14 @@ vim.keymap.set('n', '<up>', '<cmd>echo "Use k to move!!"<CR>')
 vim.keymap.set('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
 
 -- !!!!!!!!!!!!!! Setting H,L,j,k
-vim.keymap.set('n', 'J', 'gj')
-vim.keymap.set('n', 'K', 'gk')
-vim.keymap.set('n', 'H', '^')
-vim.keymap.set('n', 'L', '$')
-vim.keymap.set('n', 'dL', 'd$')
-vim.keymap.set('n', 'dH', 'd^')
-vim.keymap.set('n', 'oo', 'o<Esc>')
+vim.keymap.set('n', '<leader>j', 'gj')
+vim.keymap.set('n', '<leader>k', 'gk')
+vim.keymap.set('n', '<leader>h', '^')
+vim.keymap.set('n', '<leader>l', '$')
+vim.keymap.set('n', '<leader>o', 'o<Esc>')
+vim.keymap.set('n', '<leader>O', 'O<Esc>')
 vim.keymap.set('n', '//', ':noh<return>')
-
+vim.keymap.set('i', '<C-BS>', '<Esc>ciw')
 -- Keybinds to make split navigation easier.
 --  Use CTRL+<hjkl> to switch between windows
 --
@@ -357,7 +356,7 @@ require('lazy').setup({
       spec = {
         { '<leader>s', group = '[S]earch' },
         { '<leader>t', group = '[T]oggle' },
-        { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
+        -- { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
       },
     },
   },
@@ -478,7 +477,7 @@ require('lazy').setup({
     'max397574/better-escape.nvim',
     config = function()
       require('better_escape').setup {
-        timeout = 25, -- after `timeout` passes, you can press the escape key and the plugin will ignore it
+        timeout = 50, -- after `timeout` passes, you can press the escape key and the plugin will ignore it
         default_mappings = true, -- setting this to false removes all the default mappings
         mappings = {
           -- i for insert
